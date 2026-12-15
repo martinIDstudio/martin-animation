@@ -54,6 +54,13 @@ nav a:hover,nav a:focus-visible{border-color:var(--acc)}
 .hero-txt{position:absolute;inset:0;display:grid;place-items:center;padding:0 clamp(16px,5vw,64px);text-align:center}
 .hero h1{color:#fff;font-size:clamp(30px,5vw,68px);max-width:16em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero h1 .mark{text-shadow:none}
+.scroll{position:absolute;left:50%;bottom:clamp(16px,3vw,36px);transform:translateX(-50%);width:clamp(28px,2.6vw,38px);display:block;transition:opacity .4s;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.scroll svg{display:block;width:100%;overflow:visible}
+.scroll path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter;opacity:.15;animation:chev 1.8s ease-in-out infinite}
+.scroll path:nth-child(2){animation-delay:.2s}.scroll path:nth-child(3){animation-delay:.4s}
+@keyframes chev{0%{opacity:.15;transform:translateY(-3px)}40%{opacity:1;transform:translateY(0)}80%,100%{opacity:.15;transform:translateY(3px)}}
+.scroll.gone{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.scroll path{animation:none;opacity:.8}}
 .hero h1 em{font-style:italic;font-synthesis:style}
 .intro .w{display:inline-block;opacity:0;transform:translateY(.6em);animation:wIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.09s)}
 @keyframes wIn{to{opacity:1;transform:none}}
@@ -134,6 +141,7 @@ footer .col:last-child{text-align:right}
 <section class="hero" id="top" aria-label="Animation d'ouverture">
   <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="media/header-web.jpg" aria-hidden="true"></video>
   <div class="hero-txt"><h1 class="intro"><span class="w" style="--i:0"><span class="mark">Martin-Animation</span>,</span> <em><span class="w" style="--i:1">le</span> <span class="w" style="--i:2">motion</span> <span class="w" style="--i:3">design</span></em> <span class="w" style="--i:4">qui</span> <span class="w" style="--i:5">fait</span> <span class="w" style="--i:6">bouger</span> <span class="w" style="--i:7">vos</span> <span class="w" style="--i:8">projets.</span></h1></div>
+  <a class="scroll" href="#video" aria-label="Descendre vers le showreel"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 6 L24 18 L40 6"/><path d="M8 24 L24 36 L40 24"/><path d="M8 42 L24 54 L40 42"/></svg></a>
 </section>
 <section class="band reel" id="video">
   <h2 class="reel-t">Showreel</h2>
@@ -212,6 +220,9 @@ sk.forEach(function(li){var ks=li.dataset.sw.split(' ');var t=sw.filter(function
 li.addEventListener('mouseenter',function(){set(t,true)});li.addEventListener('mouseleave',function(){set(t,false)})});
 sw.forEach(function(img){var t=sk.filter(function(li){return li.dataset.sw.split(' ').indexOf(img.dataset.k)>-1});
 img.addEventListener('mouseenter',function(){set(t,true)});img.addEventListener('mouseleave',function(){set(t,false)})});})();
+</script>
+<script>
+(function(){var s=document.querySelector('.scroll');if(!s)return;function u(){s.classList.toggle('gone',window.scrollY>60)}window.addEventListener('scroll',u,{passive:true});u();})();
 </script>
 </body>
 </html>
