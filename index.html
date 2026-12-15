@@ -54,12 +54,14 @@ nav a:hover,nav a:focus-visible{border-color:var(--acc)}
 .hero-txt{position:absolute;inset:0;display:grid;place-items:center;padding:0 clamp(16px,5vw,64px);text-align:center}
 .hero h1{color:#fff;font-size:clamp(30px,5vw,68px);max-width:16em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero h1 .mark{text-shadow:none}
-.scroll{position:absolute;left:50%;bottom:clamp(16px,3vw,36px);transform:translateX(-50%);width:clamp(28px,2.6vw,38px);display:block;transition:opacity .4s;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.scroll{position:absolute;left:50%;bottom:clamp(40px,6vw,90px);transform:translateX(-50%);width:clamp(40px,3.8vw,56px);display:block;transition:opacity .4s;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 .scroll svg{display:block;width:100%;overflow:visible}
 .scroll path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter;opacity:.15;animation:chev 1.8s ease-in-out infinite}
 .scroll path:nth-child(2){animation-delay:.2s}.scroll path:nth-child(3){animation-delay:.4s}
 @keyframes chev{0%{opacity:.15;transform:translateY(-3px)}40%{opacity:1;transform:translateY(0)}80%,100%{opacity:.15;transform:translateY(3px)}}
 .scroll.gone{opacity:0;pointer-events:none}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){.scroll path{animation:none;opacity:.8}}
 .hero h1 em{font-style:italic;font-synthesis:style}
 .intro .w{display:inline-block;opacity:0;transform:translateY(.6em);animation:wIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.09s)}
